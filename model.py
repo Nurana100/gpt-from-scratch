@@ -27,7 +27,7 @@ class CausalSelfAttention(nn.Module):
         mask = torch.tril(torch.ones(config.block_size, config.block_size))
         self.register_buffer("mask", mask.view(1, 1, config.block_size, config.block_size))
 
-    def forward(self, x):
+    def forward(self, x, cache=None):                       # CHANGED: optional cache
         B, T, C = x.shape
         q, k, v = self.qkv(x).split(C, dim=2)
         # (B, T, C) -> (B, H, T, C/H)
@@ -35,8 +35,15 @@ class CausalSelfAttention(nn.Module):
         k = k.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)
         v = v.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)
 
+        if cache is not None:                               # CHANGED: new block
+            if "k" in cache:
+                k = torch.cat([cache["k"], k], dim=2)
+                v = torch.cat([cache["v"], v], dim=2)
+            cache["k"], cache["v"] = k, v
+
+        S = k.size(2)                                       # CHANGED: total length so far
         att = (q @ k.transpose(-2, -1)) / math.sqrt(k.size(-1))
-        att = att.masked_fill(self.mask[:, :, :T, :T] == 0, float("-inf"))
+        att = att.masked_fill(self.mask[:, :, S - T:S, :S] == 0, float("-inf"))   # CHANGED
         att = F.softmax(att, dim=-1)
         att = self.attn_drop(att)
         y = att @ v                                   # (B, H, T, C/H)
@@ -65,8 +72,8 @@ class Block(nn.Module):
         self.ln2 = nn.LayerNorm(config.n_embd)
         self.mlp = MLP(config)
 
-    def forward(self, x):
-        x = x + self.attn(self.ln1(x))
+    def forward(self, x, cache=None):                       # CHANGED: pass cache through
+        x = x + self.attn(self.ln1(x), cache)
         x = x + self.mlp(self.ln2(x))
         return x
 
@@ -92,13 +99,16 @@ class GPT(nn.Module):
             nn.init.ones_(module.weight)
             nn.init.zeros_(module.bias)
 
-    def forward(self, idx, targets=None):
+    def forward(self, idx, targets=None, kv_cache=None):    # CHANGED: optional kv_cache
         B, T = idx.shape
-        assert T <= self.config.block_size, "sequence longer than block_size"
-        pos = torch.arange(0, T, device=idx.device)
+        past = 0                                            # CHANGED: tokens already cached
+        if kv_cache is not None and "k" in kv_cache[0]:
+            past = kv_cache[0]["k"].size(2)
+        assert past + T <= self.config.block_size, "sequence longer than block_size"
+        pos = torch.arange(past, past + T, device=idx.device)   # CHANGED: position offset
         x = self.drop(self.tok_emb(idx) + self.pos_emb(pos))
-        for block in self.blocks:
-            x = block(x)
+        for i, block in enumerate(self.blocks):
+            x = block(x, None if kv_cache is None else kv_cache[i])   # CHANGED
         x = self.ln_f(x)
         logits = self.head(x)
         loss = None
