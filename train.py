@@ -77,7 +77,8 @@ def main():
 
     gpt_cfg = GPTConfig(vocab_size=1024, block_size=cfg["block_size"], n_layer=cfg["n_layer"],
                         n_head=cfg["n_head"], n_embd=cfg["n_embd"], dropout=cfg["dropout"])
-    model = GPT(gpt_cfg).to(device)
+    abl = cfg["ablation"]
+    model = GPT(gpt_cfg, ablation=abl if abl in ("no_pos", "post_ln") else "none").to(device)
     n_params = model.num_params()
 
     # weight decay only on parameters with 2+ dimensions

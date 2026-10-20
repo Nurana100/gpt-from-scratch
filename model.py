@@ -65,27 +65,36 @@ class MLP(nn.Module):
 
 
 class Block(nn.Module):
-    def __init__(self, config):
+    def __init__(self, config, post_ln=False):
         super().__init__()
+        self.post_ln = post_ln
         self.ln1 = nn.LayerNorm(config.n_embd)
         self.attn = CausalSelfAttention(config)
         self.ln2 = nn.LayerNorm(config.n_embd)
         self.mlp = MLP(config)
 
-    def forward(self, x, cache=None):                       # CHANGED: pass cache through
-        x = x + self.attn(self.ln1(x), cache)
-        x = x + self.mlp(self.ln2(x))
+    def forward(self, x, cache=None):
+        if self.post_ln:                                    # A2: x = LN(x + Attn(x)), x = LN(x + MLP(x))
+            x = self.ln1(x + self.attn(x, cache))
+            x = self.ln2(x + self.mlp(x))
+        else:                                               # default Pre-LN
+            x = x + self.attn(self.ln1(x), cache)
+            x = x + self.mlp(self.ln2(x))
         return x
 
 
 class GPT(nn.Module):
-    def __init__(self, config: GPTConfig):
+    def __init__(self, config: GPTConfig, ablation: str = "none"):
         super().__init__()
+        assert ablation in ("none", "no_pos", "post_ln"), f"unknown ablation {ablation}"
         self.config = config
+        self.ablation = ablation
         self.tok_emb = nn.Embedding(config.vocab_size, config.n_embd)
-        self.pos_emb = nn.Embedding(config.block_size, config.n_embd)
+        # A1: no position embedding at all
+        self.pos_emb = None if ablation == "no_pos" else nn.Embedding(config.block_size, config.n_embd)
         self.drop = nn.Dropout(config.dropout)
-        self.blocks = nn.ModuleList([Block(config) for _ in range(config.n_layer)])
+        self.blocks = nn.ModuleList([Block(config, post_ln=(ablation == "post_ln"))
+                                     for _ in range(config.n_layer)])
         self.ln_f = nn.LayerNorm(config.n_embd)
         self.head = nn.Linear(config.n_embd, config.vocab_size, bias=False)
         self.head.weight = self.tok_emb.weight        # weight tying
@@ -99,16 +108,19 @@ class GPT(nn.Module):
             nn.init.ones_(module.weight)
             nn.init.zeros_(module.bias)
 
-    def forward(self, idx, targets=None, kv_cache=None):    # CHANGED: optional kv_cache
+    def forward(self, idx, targets=None, kv_cache=None):
         B, T = idx.shape
-        past = 0                                            # CHANGED: tokens already cached
+        past = 0
         if kv_cache is not None and "k" in kv_cache[0]:
             past = kv_cache[0]["k"].size(2)
         assert past + T <= self.config.block_size, "sequence longer than block_size"
-        pos = torch.arange(past, past + T, device=idx.device)   # CHANGED: position offset
-        x = self.drop(self.tok_emb(idx) + self.pos_emb(pos))
+        x = self.tok_emb(idx)
+        if self.pos_emb is not None:
+            pos = torch.arange(past, past + T, device=idx.device)
+            x = x + self.pos_emb(pos)
+        x = self.drop(x)
         for i, block in enumerate(self.blocks):
-            x = block(x, None if kv_cache is None else kv_cache[i])   # CHANGED
+            x = block(x, None if kv_cache is None else kv_cache[i])
         x = self.ln_f(x)
         logits = self.head(x)
         loss = None
