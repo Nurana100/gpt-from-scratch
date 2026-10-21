@@ -3,3 +3,5 @@ checkpoints/
 __pycache__/
 *.pt
 .venv/
+upload.zip
+upload.zip
