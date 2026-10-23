@@ -1,0 +1,186 @@
+commit 4106655672c3442c2cb3a1bc50a3068303806720
+Author: Nurana Aliyeva <nurana.ada.2028@gmail.com>
+Date:   2026-10-23 11:40:45 +0400
+
+    Add report
+
+ report.pdf | 152 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+
+commit 0f5a74538615b3326991f90b5ca06574bab48993
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-23 11:27:57 +0400
+
+    Add AI disclosure
+
+ ai_disclosure.md | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+commit f9e15e96b83fa4c39203370aa8c4d438ee837330
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-23 11:22:28 +0400
+
+    Update README with experiment results
+
+ README.md | 37 ++++++++++++++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
+
+commit 69dbada7cacf20bf3fecf0750ed72be535baa6dd
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-23 11:21:17 +0400
+
+    Part F: samples from run M
+
+ make_samples.py | 19 +++++++++++++++++++
+ samples.txt     | 43 +++++++++++++++++++++++++++++++++++++++++++
+ verify_ckpt.py  | 11 +++++++++++
+ 3 files changed, 73 insertions(+)
+
+commit 57f07a2b4100cfc20b4272a9092e8459678b3497
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-21 20:51:27 +0400
+
+    Part E: figures
+
+ fig1_val_curves.png | Bin 0 -> 100740 bytes
+ fig2_scaling.png    | Bin 0 -> 38200 bytes
+ make_figures.py     |  49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 49 insertions(+)
+
+commit 1fa9adb95ecfe2c0052930b550757cee0d1b806d
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-21 20:47:28 +0400
+
+    Part E: experiment runs
+
+ .gitignore  |  2 ++
+ logs/A1.csv | 31 +++++++++++++++++++++++++++++++
+ logs/A2.csv | 31 +++++++++++++++++++++++++++++++
+ logs/A3.csv | 31 +++++++++++++++++++++++++++++++
+ logs/A4.csv | 31 +++++++++++++++++++++++++++++++
+ logs/A5.csv | 31 +++++++++++++++++++++++++++++++
+ logs/L.csv  | 31 +++++++++++++++++++++++++++++++
+ logs/M.csv  | 60 ++++++++++++++++++++++++++++++------------------------------
+ logs/S.csv  | 31 +++++++++++++++++++++++++++++++
+ runs.csv    |  9 ++++++++-
+ 10 files changed, 257 insertions(+), 31 deletions(-)
+
+commit 9a2abe349362e836c9ad70a3856a21a9d11f15b2
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-20 13:01:40 +0400
+
+    Part E: ablation options and run configs
+
+ configs/A1.json   |  1 +
+ configs/A2.json   |  1 +
+ configs/A3.json   |  1 +
+ configs/A4.json   |  1 +
+ configs/A5.json   |  1 +
+ configs/L.json    |  1 +
+ configs/S.json    |  1 +
+ make_configs.py   | 21 +++++++++++++++++++++
+ model.py          | 36 ++++++++++++++++++++++++------------
+ test_ablations.py | 14 ++++++++++++++
+ train.py          |  3 ++-
+ 11 files changed, 68 insertions(+), 13 deletions(-)
+
+commit 765eccaae348205c5cff560f4fa43b93a912648e
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-19 11:07:11 +0400
+
+    Update README with generation results
+
+ README.md | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+commit 93f7d3cd1c73e1a033a9c950bdb26775cc4a7ca3
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-19 11:06:02 +0400
+
+    Part D: KV cache and generate.py
+
+ generate.py      | 69 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ model.py         | 28 +++++++++++++++--------
+ test_generate.py | 50 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 138 insertions(+), 9 deletions(-)
+
+commit e8c835c267c20018ba472029968e070b2ce038e9
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 23:42:29 +0400
+
+    Add README
+
+ README.md | 51 +++++++--------------------------------------------
+ 1 file changed, 7 insertions(+), 44 deletions(-)
+
+commit 99f51e765274e3aaf57415724b71971e28c472ab
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 23:41:39 +0400
+
+    Add README
+
+ README.md | 72 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+
+commit 5834dcf3af40d73aa50c9a981c2ad9fefb610ceb
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 23:38:54 +0400
+
+    Part C: bigram baseline
+
+ bigram.py | 33 +++++++++++++++++++++++++++++++++
+ runs.csv  |  1 +
+ 2 files changed, 34 insertions(+)
+
+commit 9f30423f8876ae3843224adf8bd6272fdea0d933
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 23:37:18 +0400
+
+    Part C: training pipeline, run M
+
+ configs/M.json |   3 ++
+ logs/M.csv     |  31 ++++++++++++
+ runs.csv       |   2 +
+ train.py       | 148 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 184 insertions(+)
+
+commit 20444c73972386e05d7006645f5216809963ec15
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 22:42:55 +0400
+
+    Part B: GPT model
+
+ model.py      | 110 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ test_model.py |  20 +++++++++++
+ 2 files changed, 130 insertions(+)
+
+commit 922cfb6a932280a9eac6e8ff0c02786f31d6bf92
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 22:34:59 +0400
+
+    Part A: byte-level BPE tokenizer
+
+ tokenizer.json     |  1 +
+ tokenizer.py       | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ train_tokenizer.py | 15 ++++++++++++++
+ 3 files changed, 77 insertions(+)
+
+commit f9201ccc1f9909c5a301e45b1437ff93890b3584
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 22:26:54 +0400
+
+    Add .gitignore and untrack dataset
+
+ .gitignore     |     5 +
+ data/input.txt | 40000 -------------------------------------------------------
+ 2 files changed, 5 insertions(+), 40000 deletions(-)
+
+commit f227f2c96a56f91fc53e74535f1fbf55989011ff
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-18 22:26:24 +0400
+
+    Initial project structure
+
+ .gitignore     |     0
+ data/input.txt | 40000 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 40000 insertions(+)
