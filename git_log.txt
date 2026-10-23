@@ -1,3 +1,21 @@
+commit 155b9764d1b5d2e82d9af2261ea3c7cfedd85bc8
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-23 11:46:14 +0400
+
+    Guard bigram.py so it has no side effects on import
+
+ bigram.py | 45 +++++++++++++++++++++++++--------------------
+ 1 file changed, 25 insertions(+), 20 deletions(-)
+
+commit 701ba2ca279e0e41b2b3ac0b7f9ff131983c8618
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-23 11:43:25 +0400
+
+    Add git log
+
+ git_log.txt | 186 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 186 insertions(+)
+
 commit 4106655672c3442c2cb3a1bc50a3068303806720
 Author: Nurana Aliyeva <nurana.ada.2028@gmail.com>
 Date:   2026-10-23 11:40:45 +0400
