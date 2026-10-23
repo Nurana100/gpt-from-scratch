@@ -1,0 +1,43 @@
+--- sample 1 (run M, temperature 0.8, seed 1, 120 new tokens) ---
+ROMEO: speak your budgg,
+Like of your grace of majustice your age;
+He set might of your lords embring of this.
+Cudiot, lords, your morianca,
+Or confercies it amongst contently.
+
+MENENIUS:
+It cannot think me!
+He do not make my gracious eyes
+You met me gottenes.
+
+MARCIUS:
+There is ascle! Welcome, if thou wor
+
+--- sample 2 (run M, temperature 0.8, seed 2, 120 new tokens) ---
+ROMEO: they are your strike and youthence.
+I am say therefore, How tongue hath repart,
+And now underten to feast him our seight
+He hold clock-foies was my kingly place.
+But hope they love but the cheery love.
+As you my life is false so, weet hence,
+Even borns from lood days before on him.
+If are much upon his bread 
+
+--- sample 3 (run M, temperature 0.8, seed 3, 120 new tokens) ---
+ROMEO: this cheign to he may have I do reaking.
+
+DUCHESS OF YORK:
+Sir, I your grace my lord, I:
+Aprithee, my heart, by my sovereign.
+
+DUKE OF YORK:
+How now he is beheir, therein I will I am all charge.
+
+DUCHESS OF YORK:
+Undie?
+
+DUCHESS OF YORK:
+I'll happy on the triesty a-a glory:
+I must absion which to be a fool.
+
+
