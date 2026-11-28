@@ -1,3 +1,48 @@
+commit 47f673db2e5d5f7be77f865a4f99aab7e983b2ac
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:20:51 +0400
+
+    Update report: fix R1, base R4 on run L
+
+ report.pdf | 50 +++++++++++++++++++++++++-------------------------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
+
+commit fa2daaf44881453185da01ebc6d83f426f5586c9
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:20:44 +0400
+
+    README: add dataset step and note run L samples
+
+ README.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit 68b4e9edf4e605dd460dfe36133915f52e98a074
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:20:37 +0400
+
+    Replace samples with run L output for R4
+
+ samples.txt | 74 ++++++++++++++++++++++++++-----------------------------------
+ 1 file changed, 31 insertions(+), 43 deletions(-)
+
+commit af9e56aa72396fd78905026f552f58b26b9d457e
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:20:23 +0400
+
+    Generate samples from run L
+
+ make_samples.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit dc043d1c9f8953f3def130384dd52f267ba1d86e
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-10-23 11:46:17 +0400
+
+    Update git log
+
+ git_log.txt | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
 commit 155b9764d1b5d2e82d9af2261ea3c7cfedd85bc8
 Author: nurana23799 <naliyeva23799@ada.edu.az>
 Date:   2026-10-23 11:46:14 +0400
