@@ -1,43 +1,31 @@
---- sample 1 (run M, temperature 0.8, seed 1, 120 new tokens) ---
-ROMEO: speak your budgg,
-Like of your grace of majustice your age;
-He set might of your lords embring of this.
-Cudiot, lords, your morianca,
-Or confercies it amongst contently.
+--- sample 1 (run L, temperature 0.8, seed 1, 120 new tokens) ---
+ROMEO: then the seater news
+Of thou justice, their honour parties have stand
+The tongue of grates: he will wish'd up,
+They would return our holy blessed him honours
+As secies to amport. Here come him?
 
-MENENIUS:
-It cannot think me!
-He do not make my gracious eyes
-You met me gottenes.
+Messenger:
+Make us make us false; for your grace are go;
+For on his shoulder'd back to cloth on him.
 
-MARCIUS:
-There is ascle! Welcome, if thou wor
-
---- sample 2 (run M, temperature 0.8, seed 2, 120 new tokens) ---
-ROMEO: they are your strike and youthence.
-I am say therefore, How tongue hath repart,
-And now underten to feast him our seight
-He hold clock-foies was my kingly place.
-But hope they love but the cheery love.
-As you my life is false so, weet hence,
-Even borns from lood days before on him.
-If are much upon his bread 
-
---- sample 3 (run M, temperature 0.8, seed 3, 120 new tokens) ---
-ROMEO: this cheign to he may have I do reaking.
-
-DUCHESS OF YORK:
-Sir, I your grace my lord, I:
-Aprithee, my heart, by my sovereign.
-
-DUKE OF YORK:
-How now he is beheir, therein I will I am all charge.
-
-DUCHESS OF YORK:
-Undie?
-
-DUCHESS OF YORK:
-I'll happy on the triesty a-a glory:
-I must absion which to be a fool.
+BRUTUS:
 
 
+--- sample 2 (run L, temperature 0.8, seed 2, 120 new tokens) ---
+ROMEO: the cause herit is commanded.
+Go such as he that Hereford me hath request,
+And now undertil they cannot such him our son?
+If you are a breath to my paste my king,
+And play the point coath; for do you lose
+As done but the gods o' the gardeneral mightled curse;
+I think it be belion to waily much
+To Blesh
+
+--- sample 3 (run L, temperature 0.8, seed 3, 120 new tokens) ---
+ROMEO: this is not is the world shall
+you trenches of the first of you. PStill you home: but if he had been do
+cut it you for the profities of you. What's not better
+thus I am a stalar adder, I have been a passipece a
+powerful nocrupt in a true of an a-a gentleman: say
+it should be filled a foot:
