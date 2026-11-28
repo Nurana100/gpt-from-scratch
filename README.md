@@ -19,7 +19,7 @@ Trained on the Tiny Shakespeare corpus (about 1.1 MB of text).
 | `configs/` | One JSON config per run |
 | `logs/` | Per-run training logs |
 | `runs.csv` | Summary of all runs |
-| `samples.txt` | Three generated samples from run M |
+| `samples.txt` | Three generated samples from run L |
 
 ## Results
 
@@ -45,6 +45,8 @@ Model M's validation loss is 24.4% lower than the bigram baseline's.
 KV cache (model M, 120 new tokens, greedy, on CPU): 249.4 tokens/s without cache, 424.6 tokens/s with cache, a 1.70x speed-up. Cached and uncached outputs are identical.
 
 ## Run it
+
+First save the [Tiny Shakespeare text](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt) as `data/input.txt`.
 
 ```
 python train_tokenizer.py
