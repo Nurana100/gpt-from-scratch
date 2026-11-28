@@ -1,3 +1,30 @@
+commit 474c2a1ffd05dd668476f875e8036f48129073c0
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:32:51 +0400
+
+    Revise R4 wording
+
+ report.pdf | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+commit 7289e6909b99863948c422875f63ffa56002dc06
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:26:38 +0400
+
+    Add R5 statistics script
+
+ r5_stats.py | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+commit c011db6c6ad6ee6ad9d80e114690c6ca8ecbf954
+Author: nurana23799 <naliyeva23799@ada.edu.az>
+Date:   2026-11-28 13:20:59 +0400
+
+    Update git log
+
+ git_log.txt | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
 commit 47f673db2e5d5f7be77f865a4f99aab7e983b2ac
 Author: nurana23799 <naliyeva23799@ada.edu.az>
 Date:   2026-11-28 13:20:51 +0400
